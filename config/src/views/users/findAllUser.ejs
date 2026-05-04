@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Users</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container mt-5">
+  <h2>User List</h2>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% if (datalist && datalist.length > 0) { %>
+        <% for (let i = 0; i < datalist.length; i++) { %>
+          <tr>
+            <td><%= datalist[i].email %></td>
+            <td><%= datalist[i].firstName %></td>
+            <td><%= datalist[i].lastName %></td>
+            <td><%= datalist[i].address %></td>
+            <td>
+              <a href="/edit-crud?id=<%= datalist[i].id %>" class="btn btn-warning btn-sm">Edit</a>
+              <a href="/delete-crud?id=<%= datalist[i].id %>" class="btn btn-danger btn-sm"
+                 onclick="return confirm('Delete this user?')">Delete</a>
+            </td>
+          </tr>
+        <% } %>
+      <% } else { %>
+        <tr>
+          <td colspan="5" class="text-center">No data</td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+
+  <a href="/crud" class="btn btn-primary">+ Create new user</a>
+</div>
+</body>
+</html>
