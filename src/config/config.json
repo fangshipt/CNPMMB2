@@ -2,20 +2,20 @@
   "development": {
     "username": "root",
     "password": "Phuongthi123",
-    "database": "database_development",
+    "database": "node_fulltask",
     "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "test": {
     "username": "root",
-    "password": null,
-    "database": "database_test",
+    "password": "Phuongthi123",
+    "database": "node_fulltask",
     "host": "127.0.0.1",
     "dialect": "mysql"
   },
   "production": {
     "username": "root",
-    "password": null,
+    "password": "Phuongthi123",
     "database": "database_production",
     "host": "127.0.0.1",
     "dialect": "mysql"
